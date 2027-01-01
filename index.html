@@ -68,28 +68,80 @@ let supabase = null;
 function nameOf(p){return p.name||p.title||p.product_name||"Untitled product"}
 function priceOf(p){return Number(p.price??p.amount??p.selling_price??0)}
 function categoryOf(p){const c=p.category||p.category_name||"Uncategorized";return typeof c==="object"?(c.name||"Uncategorized"):String(c)}
-function imageOf(p){return p.image_url||p.thumbnail_url||p.cover_url||p.image||""}
+function imageOf(p) {
+  return p.cover_image || p.image_url || p.thumbnail_url || "";
+}
 function descOf(p){return p.description||p.details||"Belum ada deskripsi untuk produk ini."}
 function active(p){return p.is_active!==false&&p.active!==false&&!["inactive","draft","archived"].includes(String(p.status||"").toLowerCase())}
 
-async function loadProducts(){
- const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes("PASTE_");
- if(!configured){$("#catalog-status").textContent="Supabase belum dikonfigurasi. Isi URL dan anon/publishable key di bagian konfigurasi script.";renderProducts();return}
- try{
-  const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
-  supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  const {data,error}=await supabase.from("products").select("*");
-  if(error)throw error;
-  products=(data||[]).filter(active);
-  $("#catalog-status").textContent=products.length?`${products.length} produk ditemukan.`:"Katalog terhubung, tetapi belum ada produk yang ditampilkan.";
-  const categories=[...new Set(products.map(categoryOf))].sort();
-  categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#category-filter").append(o)});
-  renderProducts();
-}catch(e){
- console.error(e);
- $("#catalog-status").textContent="Gagal memuat katalog: "+(e.message||String(e));
- renderProducts();
- }
+async function loadProducts() {
+  const status = document.querySelector("#catalog-status");
+
+  const timeout = (promise, message) =>
+    Promise.race([
+      promise,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error(message)), 12000)
+      )
+    ]);
+
+  const configured =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("PASTE_") &&
+    SUPABASE_ANON_KEY.length > 20 &&
+    !SUPABASE_ANON_KEY.includes("PASTE_");
+
+  if (!configured) {
+    status.textContent = "Konfigurasi Supabase belum lengkap.";
+    return;
+  }
+
+  try {
+    status.textContent = "Menghubungkan ke Supabase...";
+
+    const module = await timeout(
+      import("https://esm.sh/@supabase/supabase-js@2"),
+      "Library Supabase gagal dimuat. Periksa koneksi internet."
+    );
+
+    supabase = module.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    status.textContent = "Mengambil data produk...";
+
+    const result = await timeout(
+      supabase.from("products").select("*"),
+      "Koneksi Supabase terlalu lama."
+    );
+
+    if (result.error) throw result.error;
+
+    products = (result.data || []).filter(active);
+
+    status.textContent = products.length
+      ? `${products.length} produk ditemukan.`
+      : "Katalog terhubung, tetapi belum ada produk.";
+
+    const categories = [
+      ...new Set(products.map(categoryOf))
+    ].sort();
+
+    categories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      document.querySelector("#category-filter").append(option);
+    });
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("Liliveth catalog error:", error);
+    status.textContent = "Gagal: " + error.message;
+  }
+}
 function renderProducts(){
  const q=$("#search-input").value.trim().toLowerCase(),cat=$("#category-filter").value;
  const found=products.filter(p=>`${nameOf(p)} ${descOf(p)} ${categoryOf(p)}`.toLowerCase().includes(q)&&(cat==="all"||categoryOf(p)===cat));
