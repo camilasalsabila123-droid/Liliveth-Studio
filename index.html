@@ -85,8 +85,11 @@ async function loadProducts(){
   const categories=[...new Set(products.map(categoryOf))].sort();
   categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#category-filter").append(o)});
   renderProducts();
- }catch(e){console.error(e);$("#catalog-status").textContent="Katalog belum berhasil dimuat. Periksa konfigurasi, koneksi, dan policy SELECT tabel products.";renderProducts()}
-}
+}catch(e){
+ console.error(e);
+ $("#catalog-status").textContent="Gagal memuat katalog: "+(e.message||String(e));
+ renderProducts();
+ }
 function renderProducts(){
  const q=$("#search-input").value.trim().toLowerCase(),cat=$("#category-filter").value;
  const found=products.filter(p=>`${nameOf(p)} ${descOf(p)} ${categoryOf(p)}`.toLowerCase().includes(q)&&(cat==="all"||categoryOf(p)===cat));
