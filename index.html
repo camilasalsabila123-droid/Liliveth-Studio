@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5f6">
+<title>Liliveth Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3c2028;--muted:#8b6d74;--cherry:#b92e4b;--rose:#f5d9df;--blush:#fff1f3;--paper:#fffafb;--line:#f0dfe3;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans)}button,input,select{font:inherit}a{color:inherit;text-decoration:none}
+.announcement{padding:9px 16px;text-align:center;color:white;background:var(--cherry);font-size:11px;letter-spacing:.13em}
+.site-header{height:78px;padding:0 7.5%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fffafbf2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:white;background:var(--cherry);font:700 24px var(--serif)}.brand strong{display:block;font:700 18px var(--serif)}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:8px;letter-spacing:.2em}
+.main-nav{display:flex;gap:clamp(18px,3vw,42px);color:#72545c;font-size:12px}.main-nav a:hover{color:var(--cherry)}
+.cart-button{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:12px}.cart-count{min-width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:var(--cherry);font-size:11px;font-weight:700}
+.hero{min-height:550px;padding:76px 12%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;overflow:hidden;background:radial-gradient(circle at 82% 40%,#fce5e9 0,#fff5f6 35%,#fffafb 70%)}
+.eyebrow{color:var(--cherry);font-size:9px;font-weight:700;letter-spacing:.2em}.hero h1,h2{margin:17px 0;font:600 clamp(40px,5vw,66px)/1.12 var(--serif);letter-spacing:-.045em}h1 em,h2 em{color:var(--cherry)}
+.hero-copy>p,.studio-copy p,.custom-section p{max-width:430px;color:var(--muted);font-size:13px;line-height:1.9}.hero-actions{display:flex;align-items:center;gap:25px;margin-top:28px;flex-wrap:wrap}
+.button{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid transparent;border-radius:3px;cursor:pointer;font-size:11px;font-weight:700;transition:.2s}.button-primary{color:white;background:var(--cherry);box-shadow:0 7px 18px #b92e4b20}.button-primary:hover{background:#96233b;transform:translateY(-1px)}.button-outline{border-color:#d9aab5;color:var(--cherry);background:transparent}.text-link{font-size:11px;border-bottom:1px solid #d9aab5;padding-bottom:5px}.hero-note{margin-top:48px;color:#9b7c83;font:italic 12px var(--serif)}
+.hero-art{min-height:360px;position:relative;display:grid;place-items:center}.art-card{position:absolute;width:210px;height:270px;padding:17px;box-shadow:0 20px 50px #8e43521b}.art-card-back{transform:rotate(11deg) translate(48px,-1px);background:#e9b9c3;color:white;font:italic 26px var(--serif)}.art-card-front{transform:rotate(-7deg) translate(-12px,8px);background:white;border:1px solid #f2e4e7}.art-photo{height:205px;display:grid;place-items:center;color:white;background:linear-gradient(145deg,#e7a8b5,#b92e4b);text-align:center;font:italic 27px/1.2 var(--serif)}.art-caption{padding-top:10px;text-align:center;color:#9a727b;font:italic 10px var(--serif)}.cherry{position:absolute;z-index:2;font-size:48px}.cherry-one{top:16px;right:9%;transform:rotate(15deg)}.cherry-two{bottom:28px;left:5%;color:#c85b73;font-size:38px}.art-sticker{position:absolute;right:2%;bottom:28px;width:65px;height:65px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--cherry);border:1px dashed #d88b9b;text-align:center;font-size:9px;font-weight:700;transform:rotate(12deg)}
+.section{padding:88px 10%}.catalog-section{background:white}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.section-heading h2,.studio-copy h2,.custom-section h2{font-size:clamp(34px,4vw,48px)}.section-heading>p{color:var(--muted);font:italic 13px var(--serif)}
+.catalog-tools{display:flex;gap:12px;margin:27px 0 18px}.search-box,.select-wrap{height:43px;display:flex;align-items:center;border:1px solid var(--line);background:#fffafb}.search-box{flex:1;max-width:420px;padding:0 13px;gap:9px;color:var(--cherry)}.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}.select-wrap select{height:100%;min-width:165px;padding:0 13px;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}.catalog-status{min-height:20px;margin:0 0 13px;color:var(--muted);font-size:11px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product-card{min-width:0;cursor:pointer}.product-image{aspect-ratio:4/4.5;display:grid;place-items:center;overflow:hidden;background:#fff0f2;color:#d18a99}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.product-card:hover img{transform:scale(1.04)}.image-fallback{font:48px var(--serif)}.product-meta{padding:13px 2px}.product-category{color:#b47b87;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.product-name{margin:6px 0;font:600 16px var(--serif)}.product-price{color:var(--cherry);font-size:12px;font-weight:700}
+.studio-section{padding:90px 12%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;background:var(--blush)}.small-note{font-size:10px!important}.studio-preview{padding:26px;background:white;box-shadow:0 18px 45px #7c354414;text-align:center}.preview-frame{width:min(100%,290px);aspect-ratio:4/5;margin:0 auto 20px;padding:13px;background:white;border:1px solid #efdce1;box-shadow:0 4px 16px #6e263010}.preview-placeholder{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#fff1f3;color:#b87886}.preview-placeholder span{font-size:40px}.preview-placeholder b{font:600 17px var(--serif)}.preview-placeholder small{font-size:9px}.preview-frame img{width:100%;height:100%;object-fit:contain;background:#fff1f3}.upload-status{margin:12px 0 0;color:var(--muted);font-size:9px}
+.custom-section{padding:75px 12%;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:white}.custom-section h2{margin-bottom:0}.site-footer{padding:30px 8%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff7f8;border-top:1px solid var(--line)}.site-footer p,.site-footer>small{color:var(--muted);font-size:10px}
+.drawer-backdrop{position:fixed;inset:0;z-index:8;background:#2a101866}.cart-drawer{position:fixed;z-index:9;top:0;right:0;width:min(420px,100%);height:100dvh;padding:28px;display:flex;flex-direction:column;background:#fffafb;box-shadow:-15px 0 45px #3d17221c;transform:translateX(105%);transition:transform .25s}.cart-drawer.is-open{transform:translateX(0)}.drawer-heading{display:flex;justify-content:space-between;align-items:center}.drawer-heading h2{margin:7px 0 20px;font-size:32px}.icon-button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:white;cursor:pointer;font-size:22px}.cart-items{flex:1;overflow:auto;border-top:1px solid var(--line)}.empty-cart{padding:25px 0;color:var(--muted);font-size:12px}.cart-row{padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid var(--line)}.cart-row strong{display:block;font:600 14px var(--serif)}.cart-row small{color:var(--muted);font-size:10px}.cart-controls{display:flex;align-items:center;gap:8px;margin-top:9px}.cart-controls button{width:25px;height:25px;border:1px solid var(--line);background:white;cursor:pointer}.cart-controls .remove-item{width:auto;border:0;color:var(--cherry);font-size:10px}.cart-summary{padding-top:18px;border-top:1px solid var(--line)}.cart-summary>div{display:flex;justify-content:space-between;font-size:12px}.cart-summary strong{color:var(--cherry)}.checkout-button{width:100%;margin:18px 0 10px}.checkout-button:disabled{opacity:.45;cursor:not-allowed}.cart-summary small{color:var(--muted);font-size:9px;line-height:1.5}
+.product-dialog{width:min(560px,calc(100% - 30px));max-height:85vh;padding:28px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #32101e40}.product-dialog::backdrop{background:#2a101866}.dialog-close{float:right}.detail-image{width:100%;max-height:280px;object-fit:contain;background:var(--blush)}.detail-title{font:600 28px var(--serif);margin:18px 0 8px}.detail-description{color:var(--muted);font-size:12px;line-height:1.8}.detail-price{margin:16px 0;color:var(--cherry);font-weight:700}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.site-header{padding:0 5%}.main-nav{gap:15px}.hero{padding:65px 8%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-section,.custom-section{padding:70px 8%;gap:35px}}
+@media(max-width:600px){.announcement{font-size:9px}.site-header{height:68px;gap:10px}.brand-mark{width:33px;height:33px}.brand strong{font-size:16px}.main-nav{display:none}.hero{min-height:0;padding:58px 7% 35px;grid-template-columns:1fr;gap:5px}.hero h1{font-size:45px}.hero-note{margin-top:28px}.hero-art{min-height:320px}.section{padding:62px 7%}.section-heading{display:block}.section-heading>p{margin-top:-3px}.catalog-tools{flex-direction:column}.search-box{max-width:none}.select-wrap select{width:100%}.product-grid{gap:16px 12px}.product-name{font-size:14px}.studio-section,.custom-section{padding:62px 7%;grid-template-columns:1fr;gap:28px}.studio-preview{padding:18px}.site-footer{flex-wrap:wrap;padding:25px 7%}.site-footer p{order:3;width:100%;margin:0}}
+</style>
+</head>
+<body>
+<div class="announcement">♡ Little moments, beautifully framed. ♡</div>
+<header class="site-header">
+<a class="brand" href="#home"><span class="brand-mark">L</span><span><strong>Liliveth</strong><small>PHOTO STUDIO</small></span></a>
+<nav class="main-nav"><a href="#home">Home</a><a href="#catalog">Catalog</a><a href="#studio">Photo Studio</a><a href="#custom">Custom Frame</a></nav>
+<button class="cart-button" id="open-cart" type="button">Bag <span class="cart-count" id="cart-count">0</span></button>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><span class="eyebrow">A LITTLE PLACE FOR YOUR MEMORIES</span><h1>Keep your moments<br><em>close to heart.</em></h1><p>Temukan frame favoritmu, susun foto penuh cerita, dan buat kenangan kecil terasa istimewa.</p><div class="hero-actions"><a class="button button-primary" href="#catalog">Explore collection ↗</a><a class="text-link" href="#studio">Create your design</a></div><div class="hero-note">✳ Made with love, made for you.</div></div><div class="hero-art"><div class="art-card art-card-back">sweet<b>♡</b></div><div class="art-card art-card-front"><div class="art-photo">your<br>memory</div><div class="art-caption">a moment to keep</div></div><span class="cherry cherry-one">🍒</span><span class="cherry cherry-two">✿</span><span class="art-sticker">LOVE<br>THIS!</span></div></section>
+<section class="section catalog-section" id="catalog"><div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Find your <em>favorite.</em></h2></div><p>Small details, lovely memories.</p></div><div class="catalog-tools"><label class="search-box">⌕ <input id="search-input" type="search" placeholder="Cari produk..."></label><label class="select-wrap"><select id="category-filter"><option value="all">Semua kategori</option></select></label></div><div class="catalog-status" id="catalog-status">Menyiapkan katalog...</div><div class="product-grid" id="product-grid"></div></section>
+<section class="studio-section" id="studio"><div class="studio-copy"><span class="eyebrow">YOUR CREATIVE CORNER</span><h2>Your photo,<br><em>your little story.</em></h2><p>Siapkan foto yang ingin kamu gunakan. Pada fondasi awal ini, kamu bisa memilih foto dan melihat preview lokal di perangkatmu.</p><p class="small-note">Preview ini belum mengunggah foto ke Supabase dan belum menyimpan desain.</p></div><div class="studio-preview"><div class="preview-frame" id="local-preview"><div class="preview-placeholder"><span>♡</span><b>Your photo goes here</b><small>Choose a photo to preview</small></div></div><label class="button button-primary" for="photo-input">Choose a photo</label><input class="sr-only" id="photo-input" type="file" accept="image/*"><p class="upload-status" id="upload-status">JPG, PNG, atau gambar dari perangkat.</p></div></section>
+<section class="custom-section" id="custom"><div><span class="eyebrow">MADE JUST FOR YOU</span><h2>Have an idea<br>in <em>mind?</em></h2></div><div><p>Ceritakan ide custom frame-mu. Permintaan WhatsApp akan aktif setelah nomor admin diatur.</p><a class="button button-outline" id="custom-whatsapp" href="#custom">Request a custom frame ↗</a></div></section>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">L</span><span><strong>Liliveth</strong><small>PHOTO STUDIO</small></span></a><p>Keep the little things close. ♡</p><small>© <span id="year"></span> Liliveth Studio</small></footer>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="Keranjang belanja" aria-hidden="true"><div class="drawer-heading"><div><span class="eyebrow">YOUR PICKS</span><h2>Your bag <em>♡</em></h2></div><button class="icon-button" id="close-cart" type="button">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-summary"><div><span>Subtotal</span><strong id="cart-subtotal">Rp0</strong></div><button class="button button-primary checkout-button" id="checkout-button" type="button" disabled>Continue to checkout</button><small>Checkout belum diaktifkan; integrasi pesanan dan pembayaran menyusul.</small></div></aside>
+<dialog class="product-dialog" id="product-dialog"><button class="icon-button dialog-close" id="close-product" type="button">×</button><div id="product-detail"></div></dialog>
+<script type="module">
+/*
+ Liliveth Studio — konfigurasi frontend.
+ Isi URL Supabase dan anon/publishable key di bawah.
+ JANGAN masukkan SUPABASE_SERVICE_ROLE_KEY ke website/frontend.
+*/
+const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
+const ADMIN_WHATSAPP_NUMBER = ""; // Format internasional tanpa +, contoh 6281234567890.
+
+const $ = s => document.querySelector(s);
+const rupiah = v => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
+const CART_KEY = "liliveth_studio_cart_v1";
+let products = [], cart = [];
+try { const saved = JSON.parse(localStorage.getItem(CART_KEY)||"[]"); cart = Array.isArray(saved)?saved:[]; } catch {}
+let supabase = null;
+
+function nameOf(p){return p.name||p.title||p.product_name||"Untitled product"}
+function priceOf(p){return Number(p.price??p.amount??p.selling_price??0)}
+function categoryOf(p){const c=p.category||p.category_name||"Uncategorized";return typeof c==="object"?(c.name||"Uncategorized"):String(c)}
+function imageOf(p){return p.image_url||p.thumbnail_url||p.cover_url||p.image||""}
+function descOf(p){return p.description||p.details||"Belum ada deskripsi untuk produk ini."}
+function active(p){return p.is_active!==false&&p.active!==false&&!["inactive","draft","archived"].includes(String(p.status||"").toLowerCase())}
+
+async function loadProducts(){
+ const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes("PASTE_");
+ if(!configured){$("#catalog-status").textContent="Supabase belum dikonfigurasi. Isi URL dan anon/publishable key di bagian konfigurasi script.";renderProducts();return}
+ try{
+  const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");
+  supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await supabase.from("products").select("*");
+  if(error)throw error;
+  products=(data||[]).filter(active);
+  $("#catalog-status").textContent=products.length?`${products.length} produk ditemukan.`:"Katalog terhubung, tetapi belum ada produk yang ditampilkan.";
+  const categories=[...new Set(products.map(categoryOf))].sort();
+  categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#category-filter").append(o)});
+  renderProducts();
+ }catch(e){console.error(e);$("#catalog-status").textContent="Katalog belum berhasil dimuat. Periksa konfigurasi, koneksi, dan policy SELECT tabel products.";renderProducts()}
+}
+function renderProducts(){
+ const q=$("#search-input").value.trim().toLowerCase(),cat=$("#category-filter").value;
+ const found=products.filter(p=>`${nameOf(p)} ${descOf(p)} ${categoryOf(p)}`.toLowerCase().includes(q)&&(cat==="all"||categoryOf(p)===cat));
+ const grid=$("#product-grid");grid.replaceChildren();
+ if(!found.length){const p=document.createElement("p");p.className="empty-cart";p.textContent=products.length?"Produk tidak ditemukan. Coba kata kunci lain.":"Produk akan muncul setelah katalog Supabase terhubung dan memiliki data.";grid.append(p);return}
+ found.forEach(p=>{
+  const card=document.createElement("article");card.className="product-card";card.tabIndex=0;card.setAttribute("role","button");
+  const box=document.createElement("div");box.className="product-image";const src=imageOf(p);
+  if(src){const img=document.createElement("img");img.src=src;img.alt=nameOf(p);img.loading="lazy";img.onerror=()=>{img.remove();box.textContent="♡"};box.append(img)}else{const f=document.createElement("span");f.className="image-fallback";f.textContent="♡";box.append(f)}
+  const meta=document.createElement("div");meta.className="product-meta";const c=document.createElement("div");c.className="product-category";c.textContent=categoryOf(p);const n=document.createElement("h3");n.className="product-name";n.textContent=nameOf(p);const price=document.createElement("div");price.className="product-price";price.textContent=rupiah(priceOf(p));meta.append(c,n,price);card.append(box,meta);card.addEventListener("click",()=>showDetail(p));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showDetail(p)}});grid.append(card);
+ });
+}
+function showDetail(p){
+ const root=$("#product-detail");root.replaceChildren();const src=imageOf(p);
+ if(src){const img=document.createElement("img");img.className="detail-image";img.src=src;img.alt=nameOf(p);root.append(img)}
+ const h=document.createElement("h2");h.className="detail-title";h.textContent=nameOf(p);
+ const d=document.createElement("p");d.className="detail-description";d.textContent=descOf(p);
+ const pr=document.createElement("p");pr.className="detail-price";pr.textContent=rupiah(priceOf(p));
+ const b=document.createElement("button");b.className="button button-primary";b.textContent="Add to bag";b.addEventListener("click",()=>{addCart(p);$("#product-dialog").close();openCart()});
+ root.append(h,d,pr,b);$("#product-dialog").showModal();
+}
+function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart()}
+function addCart(p){const id=String(p.id??p.product_id??nameOf(p));const item=cart.find(x=>x.id===id);if(item)item.quantity++;else cart.push({id,name:nameOf(p),price:priceOf(p),quantity:1});saveCart()}
+function renderCart(){
+ const root=$("#cart-items");root.replaceChildren();
+ if(!cart.length){const p=document.createElement("p");p.className="empty-cart";p.textContent="Keranjangmu masih kosong.";root.append(p)}
+ cart.forEach(item=>{
+  const row=document.createElement("div");row.className="cart-row";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=item.name;const price=document.createElement("small");price.textContent=rupiah(item.price);
+  const controls=document.createElement("div");controls.className="cart-controls";
+  const minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Kurangi jumlah");minus.onclick=()=>changeQty(item.id,-1);
+  const qty=document.createElement("span");qty.textContent=item.quantity;
+  const plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","Tambah jumlah");plus.onclick=()=>changeQty(item.id,1);
+  const remove=document.createElement("button");remove.className="remove-item";remove.textContent="Hapus";remove.onclick=()=>{cart=cart.filter(x=>x.id!==item.id);saveCart()};
+  controls.append(minus,qty,plus,remove);info.append(name,price,controls);const total=document.createElement("strong");total.textContent=rupiah(item.price*item.quantity);row.append(info,total);root.append(row);
+ });
+ $("#cart-count").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+ $("#cart-subtotal").textContent=rupiah(cart.reduce((s,x)=>s+x.price*x.quantity,0));
+ $("#checkout-button").disabled=!cart.length;
+}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.quantity+=delta;if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
+function openCart(){$("#drawer-backdrop").hidden=false;$("#cart-drawer").classList.add("is-open");$("#cart-drawer").setAttribute("aria-hidden","false")}
+function closeCart(){$("#cart-drawer").classList.remove("is-open");$("#cart-drawer").setAttribute("aria-hidden","true");$("#drawer-backdrop").hidden=true}
+$("#photo-input").addEventListener("change",e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith("image/")){$("#upload-status").textContent="Pilih file gambar yang valid.";return}
+ const old=$("#local-preview").dataset.url;if(old)URL.revokeObjectURL(old);
+ const url=URL.createObjectURL(file);$("#local-preview").dataset.url=url;$("#local-preview").replaceChildren();
+ const img=document.createElement("img");img.src=url;img.alt="Preview foto pilihan";$("#local-preview").append(img);
+ $("#upload-status").textContent=`Preview lokal: ${file.name}. Foto belum diunggah.`;
+});
+$("#custom-whatsapp").addEventListener("click",e=>{
+ if(!/^\d{9,15}$/.test(ADMIN_WHATSAPP_NUMBER)){e.preventDefault();alert("Nomor WhatsApp admin belum diisi pada bagian konfigurasi script.");return}
+ e.currentTarget.href=`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Liliveth Studio, saya ingin bertanya tentang custom frame.")}`;
+ e.currentTarget.target="_blank";e.currentTarget.rel="noopener noreferrer";
+});
+$("#search-input").addEventListener("input",renderProducts);
+$("#category-filter").addEventListener("change",renderProducts);
+$("#open-cart").addEventListener("click",openCart);
+$("#close-cart").addEventListener("click",closeCart);
+$("#drawer-backdrop").addEventListener("click",closeCart);
+$("#close-product").addEventListener("click",()=>$("#product-dialog").close());
+$("#checkout-button").addEventListener("click",()=>alert("Checkout belum diaktifkan. Integrasi create-order dan pembayaran dilakukan setelah fondasi diuji."));
+$("#year").textContent=new Date().getFullYear();
+renderCart();loadProducts();
+</script>
+</body>
+</html>
