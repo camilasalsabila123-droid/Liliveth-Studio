@@ -197,7 +197,45 @@ async function loadProducts() {
     status.textContent = "Gagal: " + error.message;
   }
 }
-  
+ // LOGIN ADMIN LILIVETH STUDIO
+function setupAdminLogin() {
+  const section = document.getElementById("admin-login");
+  const form = document.getElementById("admin-login-form");
+  const status = document.getElementById("admin-login-status");
+
+  if (!section || !form || !status) return;
+
+  if (window.location.hash === "#admin") {
+    section.hidden = false;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!supabase) {
+      status.textContent = "Koneksi Supabase belum siap.";
+      return;
+    }
+
+    const email = document.getElementById("admin-email").value.trim();
+    const password = document.getElementById("admin-password").value;
+
+    status.textContent = "Sedang memeriksa akun...";
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      status.textContent = "Login gagal. Periksa email dan password.";
+      return;
+    }
+
+    status.textContent = "Login berhasil. Sesi admin aktif.";
+    document.getElementById("admin-password").value = "";
+  });
+} 
 function renderProducts(){
  const q=$("#search-input").value.trim().toLowerCase(),cat=$("#category-filter").value;
  const found=products.filter(p=>`${nameOf(p)} ${descOf(p)} ${categoryOf(p)}`.toLowerCase().includes(q)&&(cat==="all"||categoryOf(p)===cat));
