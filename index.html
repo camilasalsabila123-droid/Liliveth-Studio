@@ -48,7 +48,62 @@
 <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 <aside class="cart-drawer" id="cart-drawer" aria-label="Keranjang belanja" aria-hidden="true"><div class="drawer-heading"><div><span class="eyebrow">YOUR PICKS</span><h2>Your bag <em>♡</em></h2></div><button class="icon-button" id="close-cart" type="button">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-summary"><div><span>Subtotal</span><strong id="cart-subtotal">Rp0</strong></div><button class="button button-primary checkout-button" id="checkout-button" type="button" disabled>Continue to checkout</button><small>Checkout belum diaktifkan; integrasi pesanan dan pembayaran menyusul.</small></div></aside>
 <dialog class="product-dialog" id="product-dialog"><button class="icon-button dialog-close" id="close-product" type="button">×</button><div id="product-detail"></div></dialog>
-<script type="module">
+<!-- ADMIN LOGIN -->
+<section id="admin-login" hidden>
+  <div class="admin-login-card">
+    <h2>🍒 Liliveth Studio</h2>
+    <p>Login khusus administrator</p>
+
+    <form id="admin-login-form">
+      <label for="admin-email">Email admin</label>
+      <input
+        id="admin-email"
+        type="email"
+        required
+        autocomplete="username"
+      >
+
+      <label for="admin-password">Password</label>
+      <input
+        id="admin-password"
+        type="password"
+        required
+        autocomplete="current-password"
+      >
+
+      <button type="submit">Masuk Admin</button>
+      <p id="admin-login-status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+#admin-login {
+  padding: 30px 16px;
+  background: #fff5f6;
+}
+.admin-login-card {
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border: 1px solid #f3c5ce;
+  border-radius: 18px;
+}
+.admin-login-card input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 8px 0 16px;
+}
+.admin-login-card button {
+  width: 100%;
+  padding: 12px;
+  cursor: pointer;
+}
+</style>
+ <script type="module">
 /*
  Liliveth Studio — konfigurasi frontend.
  Isi URL Supabase dan anon/publishable key di bawah.
@@ -142,6 +197,7 @@ async function loadProducts() {
     status.textContent = "Gagal: " + error.message;
   }
 }
+  
 function renderProducts(){
  const q=$("#search-input").value.trim().toLowerCase(),cat=$("#category-filter").value;
  const found=products.filter(p=>`${nameOf(p)} ${descOf(p)} ${categoryOf(p)}`.toLowerCase().includes(q)&&(cat==="all"||categoryOf(p)===cat));
